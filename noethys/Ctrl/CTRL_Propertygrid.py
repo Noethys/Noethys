@@ -70,6 +70,17 @@ class EditeurChoix(ChoiceEditor):
     def __init__(self):
         ChoiceEditor.__init__(self)
 
+    def GetIndexValeur(self, property):
+        """ Renvoie l'index du choix correspondant à la valeur actuelle de la propriété """
+        try:
+            valeur = property.GetValue()
+            for index, (id, label) in enumerate(property.liste_choix):
+                if id == valeur:
+                    return index
+        except:
+            pass
+        return 0
+
     def CreateControls(self, propGrid, property, pos, size):
         if 'phoenix' in wx.PlatformInfo:
             ctrl = super(EditeurChoix, self).CreateControls(propGrid, property, pos, size)
@@ -77,11 +88,11 @@ class EditeurChoix(ChoiceEditor):
                 ctrl = ctrl.GetPrimary()
             except:
                 ctrl = ctrl.m_primary
-            self.SetControlIntValue(property, ctrl, 0)
+            self.SetControlIntValue(property, ctrl, self.GetIndexValeur(property))
             return wxpg.PGWindowList(ctrl)
         else :
             ctrl = self.CallSuperMethod("CreateControls", propGrid, property, pos, size)
-            self.SetControlIntValue(property, ctrl, 0)
+            self.SetControlIntValue(property, ctrl, self.GetIndexValeur(property))
             return ctrl
 
     def UpdateControl(self, property, ctrl):

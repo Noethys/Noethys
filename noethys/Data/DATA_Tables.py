@@ -1535,6 +1535,7 @@ DB_DATA = {
                            u"Identifiant du service"),
                           ("poste_comptable", "VARCHAR(200)",
                            u"Poste comptable ou codique"),
+                          ("version_sepa", "VARCHAR(50)", u"Version SEPA (2009 ou 2019)"),
                           ],  # Lots de prélèvements
 
     "modeles_tickets": [("IDmodele", "INTEGER PRIMARY KEY AUTOINCREMENT", u"IDmodele"),

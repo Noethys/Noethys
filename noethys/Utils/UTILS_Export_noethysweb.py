@@ -510,7 +510,7 @@ class Export_all(Export):
 
         self.Ajouter(categorie="prelevements", table=Table_lots_prelevements(self, nom_table="lots_prelevements", nouveau_nom_table="core.PrelevementsLot",
                                             nouveaux_champs=["modele", "numero_sequence"],
-                                            exclure_champs=["IDlot", "verrouillage", "IDcompte", "IDmode", "reglement_auto", "type", "format", "encodage", "IDperception", "identifiant_service", "poste_comptable"]))
+                                            exclure_champs=["IDlot", "verrouillage", "IDcompte", "IDmode", "reglement_auto", "type", "format", "encodage", "IDperception", "identifiant_service", "poste_comptable", "version_sepa"]))
 
         self.Ajouter(categorie="locations", table=Table(self, nom_table="produits_categories", nouveau_nom_table="core.CategorieProduit", champs_images=["image"]))
 

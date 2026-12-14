@@ -930,7 +930,7 @@ class Dialog(wx.Dialog):
         if self.IDlot == None :
             # Données du dernier lot
             DB = GestionDB.DB()
-            req = """SELECT nom, date, verrouillage, IDcompte, observations, IDmode, reglement_auto, format, encodage, IDperception, motif, identifiant_service, poste_comptable
+            req = """SELECT nom, date, verrouillage, IDcompte, observations, IDmode, reglement_auto, format, encodage, IDperception, motif, identifiant_service, poste_comptable, version_sepa
             FROM lots_prelevements
             ORDER BY IDlot;"""
             DB.ExecuterReq(req)
@@ -938,7 +938,7 @@ class Dialog(wx.Dialog):
             DB.Close()
             if len(listeDonnees) == 0 :
                 return
-            nom, date, verrouillage, IDcompte, observations, IDmode, reglement_auto, format_lot, encodage, IDperception, motif, identifiant_service, poste_comptable = listeDonnees[-1]
+            nom, date, verrouillage, IDcompte, observations, IDmode, reglement_auto, format_lot, encodage, IDperception, motif, identifiant_service, poste_comptable, version_sepa = listeDonnees[-1]
             nom = u""
             date = datetime.date.today() 
             verrouillage = False
@@ -947,7 +947,7 @@ class Dialog(wx.Dialog):
         else :
             # Importation
             DB = GestionDB.DB()
-            req = """SELECT nom, date, verrouillage, IDcompte, observations, IDmode, reglement_auto, format, encodage, IDperception, motif, identifiant_service, poste_comptable
+            req = """SELECT nom, date, verrouillage, IDcompte, observations, IDmode, reglement_auto, format, encodage, IDperception, motif, identifiant_service, poste_comptable, version_sepa
             FROM lots_prelevements
             WHERE IDlot=%d
             ;""" % self.IDlot
@@ -956,7 +956,7 @@ class Dialog(wx.Dialog):
             DB.Close()
             if len(listeDonnees) == 0 :
                 return
-            nom, date, verrouillage, IDcompte, observations, IDmode, reglement_auto, format_lot, encodage, IDperception, motif, identifiant_service, poste_comptable = listeDonnees[0]
+            nom, date, verrouillage, IDcompte, observations, IDmode, reglement_auto, format_lot, encodage, IDperception, motif, identifiant_service, poste_comptable, version_sepa = listeDonnees[0]
         
         # Attribution des données aux contrôles
         self.ctrl_nom.SetValue(nom)
@@ -969,6 +969,8 @@ class Dialog(wx.Dialog):
             format_lot = "prive"
         if not encodage:
             encodage = "utf-8"
+        if version_sepa not in ("2009", "2019"):
+            version_sepa = "2019"
 
         listeValeurs = [
             ("IDcompte", IDcompte),
@@ -980,6 +982,7 @@ class Dialog(wx.Dialog):
             ("motif", motif),
             ("identifiant_service", identifiant_service),
             ("poste_comptable", poste_comptable),
+            ("version_sepa", version_sepa),
             ]
         for code, valeur in listeValeurs:
             propriete = self.ctrl_parametres.GetPropertyByName(code)
@@ -1219,6 +1222,7 @@ class Dialog(wx.Dialog):
             ("motif", parametres["motif"]),
             ("identifiant_service", parametres["identifiant_service"]),
             ("poste_comptable", parametres["poste_comptable"]),
+            ("version_sepa", parametres["version_sepa"]),
         ]
 
         DB = GestionDB.DB()
